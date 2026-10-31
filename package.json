@@ -12,7 +12,7 @@
     "@testing-library/react": "^16.0.1",
     "@testing-library/user-event": "^13.5.0",
     "@types/mixpanel-browser": "^2.50.2",
-    "@types/react-dom": "^19.0.2",
+    "@types/react-dom": "^18.3.7",
     "@types/react-router-dom": "^5.3.3",
     "@types/smoothscroll-polyfill": "^0.3.4",
     "bootstrap": "^5.3.3",
