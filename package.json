@@ -67,7 +67,6 @@
     "@storybook/react": "^10.6.5",
     "@storybook/react-vite": "10.6.5",
     "@stylistic/eslint-plugin-js": "^2.10.1",
-    "@testing-library/react-hooks": "^8.0.1",
     "@types/humps": "^2.0.6",
     "@types/jest": "^30.0.0",
     "@types/jsdom": "^30",
