@@ -1,5 +1,6 @@
 import { decamelizeKeys, camelizeKeys } from 'humps'
 
+import HttpMethod from 'constants/httpMethods'
 import { RequestPayloadType } from 'types/requests'
 
 // 30 seconds
@@ -45,10 +46,6 @@ async function httpRequest(
   const { method, payload, apiResource, paramsObject, url, headers } =
     requestData
 
-  if (!apiResource) {
-    throw new Error('Cannot execute external fetch: apiResource is undefined.');
-  }
-
   const requestBody = payload
     ? JSON.stringify(decamelizeKeys(payload))
     : undefined
@@ -60,14 +57,22 @@ async function httpRequest(
   const apiResourceForRequest = apiResource || ''
 
   if (isExternalRequest) {
+    if (!apiResource) {
+      throw new Error(
+        'Cannot execute external fetch: apiResource is undefined.',
+      )
+    }
+
     return Promise.race([
       fetch(apiResource),
       getTimeout(method, apiResourceForRequest),
     ]).then((response) => response.json())
   }
 
+  const requestRequiresContentTypeHeader = method !== HttpMethod.Get
+
   const requestHeaders: Headers = new Headers({
-    'Content-Type': 'application/json',
+    ...(requestRequiresContentTypeHeader ? {'Content-Type': 'application/json'}: {}),
     ...headers,
   })
 

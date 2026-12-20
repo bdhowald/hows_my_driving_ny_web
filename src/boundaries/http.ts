@@ -9,12 +9,14 @@ import request from 'utils/httpRequest'
 import { VehicleQueryRequest } from 'types/requests'
 import { VehicleQueryResponse } from 'types/responses'
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
+
 export const getPreviousLookup = (
   previousLookupIdentifier: string,
 ): Promise<VehicleQueryResponse> => {
   return request({
     method: HttpMethod.Get,
-    url: `${HOWS_MY_DRIVING_NY_PREVIOUS_LOOKUP_ENDPOINT}${previousLookupIdentifier}`,
+    url: `${API_BASE}${HOWS_MY_DRIVING_NY_PREVIOUS_LOOKUP_ENDPOINT}${previousLookupIdentifier}`,
   }) as Promise<VehicleQueryResponse>
 }
 
@@ -26,6 +28,6 @@ export const performNewLookup = (
   ).toString()
   return request({
     method: HttpMethod.Get,
-    url: `${HOWS_MY_DRIVING_NY_NEW_LOOKUP_ENDPOINT}?${queryString}`,
+    url: `${API_BASE}${HOWS_MY_DRIVING_NY_NEW_LOOKUP_ENDPOINT}?${queryString}`,
   }) as Promise<VehicleQueryResponse>
 }
