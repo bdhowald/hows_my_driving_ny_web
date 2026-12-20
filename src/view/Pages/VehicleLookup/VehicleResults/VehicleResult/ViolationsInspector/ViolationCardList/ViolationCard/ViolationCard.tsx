@@ -86,6 +86,29 @@ const ViolationDateTimeAspect = ({
     )
   }
 
+  // If no datetime, fall back to date if possible.
+  const potentialDate = violation.getViolationDate()
+
+  if (potentialDate !== 'N/A') {
+    return (
+      <div>
+        <a
+          data-bs-toggle="offcanvas"
+          href="#showViolationDetails"
+          onClick={(e) => {
+            e.preventDefault()
+            trackShowViolationDetails()
+            inspectViolationFunction(violation)
+          }}
+          role="button"
+          aria-controls="showViolationDetails"
+        >
+          {potentialDate}
+        </a>
+      </div>
+    )
+  }
+
   return (
     <div>
       <>{potentialDateTime}</>

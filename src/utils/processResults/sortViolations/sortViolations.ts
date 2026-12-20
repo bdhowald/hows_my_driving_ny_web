@@ -7,17 +7,21 @@ export default (
   violations: Violation[],
 ): Violation[] =>
   violations.sort((a: Violation, b: Violation) => {
-    const aDate = new Date(a.formattedTime).getTime()
-    const bDate = new Date(b.formattedTime).getTime()
+    const aDateTimeAsString = a.formattedTime ? a.formattedTime : a.issueDate
+
+    const bDateTimeAsString = b.formattedTime ? b.formattedTime : b.issueDate
+
+    const aDateTime = new Date(aDateTimeAsString).getTime()
+    const bDateTime = new Date(bDateTimeAsString).getTime()
 
     if (sortType === Sort.DATE) {
-      if (!aDate) {
+      if (!aDateTime) {
         return 1
       }
-      if (!bDate) {
+      if (!bDateTime) {
         return -1
       }
-      return sortAscending ? aDate - bDate : bDate - aDate
+      return sortAscending ? aDateTime - bDateTime : bDateTime - aDateTime
     }
 
     if (sortType === Sort.LOCATION) {
@@ -40,13 +44,13 @@ export default (
 
       if (sortAscending) {
         return aLocation === bLocation
-          ? aDate - bDate
+          ? aDateTime - bDateTime
           : aLocation < bLocation
             ? -1
             : 1
       } else {
         return aLocation === bLocation
-          ? bDate - aDate
+          ? bDateTime - aDateTime
           : aLocation < bLocation
             ? 1
             : -1
@@ -65,9 +69,9 @@ export default (
       }
 
       if (sortAscending) {
-        return aFine === bFine ? aDate - bDate : aFine < bFine ? -1 : 1
+        return aFine === bFine ? aDateTime - bDateTime : aFine < bFine ? -1 : 1
       } else {
-        return aFine === bFine ? bDate - aDate : aFine < bFine ? 1 : -1
+        return aFine === bFine ? bDateTime - aDateTime : aFine < bFine ? 1 : -1
       }
     }
 
@@ -79,12 +83,12 @@ export default (
 
     return sortAscending
       ? aHumanizedDescription === bHumanizedDescription
-        ? aDate - bDate
+        ? aDateTime - bDateTime
         : aHumanizedDescription < bHumanizedDescription
           ? -1
           : 1
       : aHumanizedDescription === bHumanizedDescription
-        ? bDate - aDate
+        ? bDateTime - aDateTime
         : aHumanizedDescription < bHumanizedDescription
           ? 1
           : -1

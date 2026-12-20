@@ -69,9 +69,21 @@ const ViolationCardList = ({
     violation: Violation,
     currentSortType: Sort,
   ) => {
+    const violationDateTime = violation.getViolationDateTime()
+
     switch (currentSortType) {
       case Sort.DATE:
-        return new Date(violation.formattedTime).getFullYear().toString()
+        if (isNaN(Date.parse(violationDateTime))) {
+          const violationDate = violation.getViolationDate()
+
+          if (isNaN(Date.parse(violationDate))) {
+            return 'N/A'
+          }
+
+          return new Date(violationDate).getFullYear().toString()
+        }
+
+        return new Date(violationDateTime).getFullYear().toString()
       case Sort.KIND:
         return violation.humanizedDescription ?? 'No Description Available'
       case Sort.LOCATION: {

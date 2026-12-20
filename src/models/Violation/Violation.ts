@@ -209,9 +209,14 @@ class Violation {
   }
 
   getViolationDate(): string {
-    return isNaN(Date.parse(this.formattedTime))
-      ? 'N/A'
-      : L10N.sitewide.dateFormat.format(new Date(this.formattedTime))
+    if (isNaN(Date.parse(this.formattedTime))) {
+      if (isNaN(Date.parse(this.issueDate))) {
+        return 'N/A'
+      }
+      return L10N.sitewide.dateFormat.format(new Date(this.issueDate))
+    }
+
+    return L10N.sitewide.dateFormat.format(new Date(this.formattedTime))
   }
 
   getViolationDateTime(): string {
